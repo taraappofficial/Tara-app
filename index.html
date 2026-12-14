@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tara — Your Personal Companion</title>
   <link rel="icon" type="image/png" href="IMG_20261208_124222%20(1).png" />
-  <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
   <style>
     :root {
       --bg: #090910;
@@ -39,7 +38,7 @@
     /* Hero */
     .hero { text-align: center; padding: 44px 20px 32px; max-width: 760px; margin: auto; }
     .hero-avatar {
-      width: 98px; height: 98px; border-radius: 50%; object-fit: cover;
+      width: 104px; height: 104px; border-radius: 50%; object-fit: cover;
       border: 3px solid #ff6b9d; box-shadow: 0 0 28px rgba(255, 107, 157, 0.4);
       margin-bottom: 14px; background: #1c1c2e;
     }
@@ -65,14 +64,11 @@
     .sec-sub { color: var(--muted); font-size: 0.9rem; text-align: center; margin-bottom: 22px; }
 
     /* App Screenshots Preview Grid */
-    .preview-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px;
-    }
+    .preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
     .preview-card {
       background: var(--card); border: 1px solid var(--card-border); border-radius: 18px;
-      padding: 9px; text-align: center; transition: transform 0.2s;
+      padding: 9px; text-align: center;
     }
-    .preview-card:hover { transform: translateY(-4px); border-color: rgba(255, 107, 157, 0.45); }
     .preview-img {
       width: 100%; aspect-ratio: 9 / 19; object-fit: cover; border-radius: 13px;
       display: block; margin-bottom: 8px; background: #1a1a2e;
@@ -83,8 +79,7 @@
     .phone-frame {
       max-width: 380px; margin: 0 auto;
       background: #0e0e18; border: 2px solid #2c2c46; border-radius: 32px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(168, 85, 247, 0.15);
-      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65); overflow: hidden;
     }
     .phone-notch { width: 110px; height: 18px; background: #07070d; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; margin: 0 auto; }
     .app-topbar {
@@ -93,11 +88,8 @@
     }
     .app-user { display: flex; align-items: center; gap: 10px; }
     .app-dp { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #ff6b9d; }
-    .bond-pill { background: rgba(255, 107, 157, 0.18); color: #ff9ec0; font-size: 0.7rem; padding: 3px 9px; border-radius: 999px; font-weight: 700; border: 1px solid rgba(255,107,157,0.35); }
-    .app-screen {
-      padding: 16px; min-height: 240px;
-      background: radial-gradient(circle at top right, rgba(168,85,247,0.12), transparent 60%), #0d0d17;
-    }
+    .bond-pill { background: rgba(255, 107, 157, 0.18); color: #ff9ec0; font-size: 0.7rem; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+    .app-screen { padding: 16px; min-height: 220px; background: #0d0d17; }
     .msg { padding: 10px 14px; border-radius: 16px; font-size: 0.88rem; margin-bottom: 10px; max-width: 84%; line-height: 1.45; }
     .msg.user { background: linear-gradient(135deg, #6d28d9, #4f46e5); color: #fff; margin-left: auto; border-bottom-right-radius: 4px; }
     .msg.tara { background: #19192b; border: 1px solid #2d2d4a; color: #f1f5f9; border-bottom-left-radius: 4px; }
@@ -112,7 +104,7 @@
     }
     .mood-btn.active { background: linear-gradient(90deg, var(--primary), var(--secondary)); border-color: transparent; font-weight: 600; }
 
-    /* 10 Brains Studio */
+    /* Brains Studio */
     .brain-selector { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
     .brain-chip {
       background: var(--card); border: 1px solid var(--card-border); color: var(--text);
@@ -132,7 +124,7 @@
       padding: 11px 13px; font-size: 0.84rem; color: #cbd5e1; white-space: pre-line;
     }
 
-    /* Galleries (Chat Wallpapers & Tara DPs) */
+    /* Galleries */
     .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
     .media-card {
       background: var(--card); border: 1px solid var(--card-border); border-radius: 16px;
@@ -172,7 +164,7 @@
       border: 1px solid rgba(255,107,157,0.4); border-radius: 20px; padding: 24px 20px; text-align: center;
     }
 
-    /* In-Page Feedback */
+    /* Feedback */
     .feedback-box {
       background: var(--card); border: 1px solid var(--card-border);
       border-radius: 18px; padding: 22px; max-width: 560px; margin: 0 auto;
@@ -188,7 +180,7 @@
     .wall-item { background: #0f0f1a; border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 0.86rem; }
     .wall-meta { font-size: 0.75rem; color: #ff9ec0; font-weight: 600; margin-bottom: 3px; }
 
-    /* Owner Modal & PIN Lock */
+    /* Owner Modal */
     .modal-overlay {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88);
       z-index: 100; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
@@ -202,25 +194,15 @@
     .admin-section { background: #0d0d17; border: 1px solid #26263d; border-radius: 14px; padding: 14px; margin-bottom: 16px; }
     .admin-section h4 { color: #ff9ec0; margin-bottom: 10px; font-size: 0.95rem; }
     .fb-admin-card { background: #0c0c14; border: 1px solid var(--card-border); padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; font-size: 0.84rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .stat-box { background: #0c0c14; border: 1px solid var(--card-border); border-radius: 12px; padding: 12px; text-align: center; }
-    .stat-num { font-size: 1.4rem; font-weight: 800; color: #4ade80; }
-    .stat-lbl { font-size: 0.75rem; color: var(--muted); }
-    .del-mini { background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #fca5a5; padding: 5px 10px; border-radius: 8px; font-size: 0.75rem; cursor: pointer; white-space: nowrap; }
-    .save-mini { background: linear-gradient(90deg, var(--primary), var(--secondary)); border: none; color: #fff; padding: 9px 15px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; width: 100%; }
+    .del-mini { background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #fca5a5; padding: 5px 10px; border-radius: 8px; font-size: 0.75rem; cursor: pointer; }
+    .save-mini { background: linear-gradient(90deg, var(--primary), var(--secondary)); border: none; color: #fff; padding: 10px 15px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer; width: 100%; }
 
-    /* PIN Keypad inside Owner Lock */
     .pin-dots { display: flex; justify-content: center; gap: 12px; margin: 14px 0; }
     .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #ff6b9d; }
     .pin-dot.filled { background: #ff6b9d; }
     .pin-grid { display: grid; grid-template-columns: repeat(3, 64px); gap: 10px; justify-content: center; margin-top: 12px; }
-    .pin-key {
-      height: 54px; border-radius: 14px; border: 1px solid #2c2c46;
-      background: #1b1b2e; color: #fff; font-size: 1.2rem; font-weight: 700; cursor: pointer;
-    }
-    .pin-key:active { background: #ff6b9d; }
+    .pin-key { height: 54px; border-radius: 14px; border: 1px solid #2c2c46; background: #1b1b2e; color: #fff; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
 
-    /* Footer */
     footer { text-align: center; padding: 30px 20px 45px; border-top: 1px solid var(--card-border); margin-top: 30px; color: var(--muted); font-size: 0.85rem; }
     .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 14px; }
     .socials a, .owner-trigger { background: var(--card); border: 1px solid var(--card-border); padding: 9px 16px; border-radius: 12px; color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.84rem; }
@@ -236,13 +218,12 @@
     <a id="nav-apk-link" href="https://github.com/taraappofficial/Tara-app/releases/download/v1.0/app-Tara.apk" class="nav-btn">Download APK</a>
   </nav>
 
-  <!-- Hero -->
   <div class="hero">
     <img id="ui-hero-dp" class="hero-avatar" src="file_000000008a08211ac67e8cd78c5e46e.png" alt="Tara Avatar" />
     <br />
     <div class="badge" id="ui-badge">Official Release v1.0 • Free for Android</div>
-    <h1 id="ui-hero-title">Meet <span>Tara</span> — Your Personal Companion</h1>
-    <p id="ui-hero-desc">Talk naturally in Banglish & Hinglish, customize Tara's Brain presets, download aesthetic Chat Wallpapers & Tara DPs, and keep everything private behind a 4-digit PIN lock.</p>
+    <h1>Meet <span>Tara</span> — Your Personal Companion</h1>
+    <p>Talk naturally in Banglish & Hinglish, customize Tara's Brain presets, download aesthetic Chat Wallpapers & Tara DPs, and keep everything private behind a 4-digit PIN lock.</p>
     <div class="cta-group">
       <a id="hero-apk-link" href="https://github.com/taraappofficial/Tara-app/releases/download/v1.0/app-Tara.apk" class="btn-primary">⬇ <span id="ui-btn-text">Download Official APK (8 MB)</span></a>
       <a href="#app-preview" class="btn-secondary">📱 App Preview</a>
@@ -251,19 +232,16 @@
     <div class="meta-note">Works worldwide • No account signup required • PIN-protected privacy</div>
   </div>
 
-  <!-- Real App Screenshots Preview -->
   <section id="app-preview">
     <h2 class="sec-title">Inside the Tara App</h2>
     <p class="sec-sub">Real screenshots from Tara Android App — PIN lock, cozy chat, custom moods & calls</p>
     <div class="preview-grid" id="preview-gallery"></div>
   </section>
 
-  <!-- Interactive Chat Preview -->
   <section id="chat-demo">
     <h2 class="sec-title">Try Tara's Vibe</h2>
     <p class="sec-sub">Switch moods to see how Tara talks with you</p>
     <div class="mood-tabs" id="mood-tabs"></div>
-
     <div class="phone-frame">
       <div class="phone-notch"></div>
       <div class="app-topbar">
@@ -277,14 +255,10 @@
         <div class="bond-pill">🔥 4 • Lv 2</div>
       </div>
       <div class="app-screen" id="chat-screen"></div>
-      <div class="app-input-bar">
-        <span>Message Tara...</span>
-        <span>🎤 ➤</span>
-      </div>
+      <div class="app-input-bar"><span>Message Tara...</span><span>🎤 ➤</span></div>
     </div>
   </section>
 
-  <!-- 10 Brains Studio -->
   <section id="brains">
     <h2 class="sec-title">10 Brains Studio</h2>
     <p class="sec-sub">Pick a personality preset and copy the Persona, Life & Personality prompts directly into Tara</p>
@@ -292,75 +266,35 @@
     <div class="brain-boxes" id="brain-boxes"></div>
   </section>
 
-  <!-- Tara DPs Gallery -->
   <section id="tara-dps">
     <h2 class="sec-title">Tara Profile DPs</h2>
     <p class="sec-sub">Download cute profile photos to set as Tara's DP inside the app</p>
     <div class="media-grid" id="dp-gallery"></div>
   </section>
 
-  <!-- Chat Wallpapers Gallery -->
   <section id="wallpapers">
     <h2 class="sec-title">Aesthetic Chat Wallpapers</h2>
     <p class="sec-sub">Cozy wallpapers designed for Tara's chat background</p>
     <div class="media-grid" id="wallpaper-gallery"></div>
   </section>
 
-  <!-- Features -->
   <section>
     <h2 class="sec-title">Why People Love Tara</h2>
     <p class="sec-sub">Built for real daily conversations and total privacy</p>
     <div class="grid">
-      <div class="card">
-        <h3>🔒 4-Digit PIN Lock</h3>
-        <p>Your chats stay completely locked on your device. No cloud login or phone number needed.</p>
-      </div>
-      <div class="card">
-        <h3>🗣️ Banglish & Hinglish</h3>
-        <p>Talk just like you text friends — natural Banglish, Hinglish, Bangla script, or English.</p>
-      </div>
-      <div class="card">
-        <h3>🎭 9 Dynamic Moods</h3>
-        <p>Auto Mood adapts to the time of day, or pick Playful, Caring, Study, Moody, or Sassy anytime.</p>
-      </div>
-      <div class="card">
-        <h3>📞 Voice & Video Call UI</h3>
-        <p>Hands-free Bengali (bn-IN) voice conversations with soothing chime notifications.</p>
-      </div>
+      <div class="card"><h3>🔒 4-Digit PIN Lock</h3><p>Your chats stay completely locked on your device. No cloud login or phone number needed.</p></div>
+      <div class="card"><h3>🗣️ Banglish & Hinglish</h3><p>Talk just like you text friends — natural Banglish, Hinglish, Bangla script, or English.</p></div>
+      <div class="card"><h3>🎭 9 Dynamic Moods</h3><p>Auto Mood adapts to the time of day, or pick Playful, Caring, Study, Moody, or Sassy anytime.</p></div>
+      <div class="card"><h3>📞 Voice & Video Call UI</h3><p>Hands-free Bengali (bn-IN) voice conversations with soothing chime notifications.</p></div>
     </div>
   </section>
 
-  <!-- How to Install -->
-  <section>
-    <h2 class="sec-title">How to Install in 3 Steps</h2>
-    <p class="sec-sub">Quick setup on any Android phone</p>
-    <div class="grid">
-      <div class="card">
-        <div class="step-num">1</div>
-        <h3>Download APK</h3>
-        <p>Tap the Download Official APK button above to save <strong>app-Tara.apk</strong>.</p>
-      </div>
-      <div class="card">
-        <div class="step-num">2</div>
-        <h3>Allow Unknown Apps</h3>
-        <p>Open the downloaded file and allow installation from your browser or file manager.</p>
-      </div>
-      <div class="card">
-        <div class="step-num">3</div>
-        <h3>Set PIN & Say Hi</h3>
-        <p>Create your 4-digit PIN, customize Tara's mood or DP, and start chatting!</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Feature Voting -->
   <section>
     <h2 class="sec-title">Vote for Next Update</h2>
     <p class="sec-sub">Help decide what comes next in Tara v1.1</p>
     <div id="vote-list"></div>
   </section>
 
-  <!-- Giveaway -->
   <section>
     <div class="giveaway">
       <h2 style="font-size:1.4rem; margin-bottom:8px;" id="ui-giveaway-title">🎁 Tara Community Giveaway</h2>
@@ -374,7 +308,6 @@
     </div>
   </section>
 
-  <!-- In-Page Feedback -->
   <section id="feedback">
     <h2 class="sec-title">Share Your Feedback</h2>
     <p class="sec-sub">Tell us how Tara feels or suggest a new feature</p>
@@ -392,7 +325,6 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
     <div class="socials">
       <a href="https://instagram.com/taraappofficial" target="_blank">Instagram: @taraappofficial</a>
@@ -403,7 +335,7 @@
     <p>© 2026 Tara Official • Made with 💜</p>
   </footer>
 
-  <!-- OWNER PIN LOCK + FULL ADMIN MODAL (Code: 742138) -->
+  <!-- OWNER PANEL (PIN: 742138) -->
   <div class="modal-overlay" id="owner-modal">
     <div class="modal-card">
       <div class="modal-header">
@@ -411,16 +343,11 @@
         <button onclick="closeOwnerModal()" style="background:none; border:none; color:#fff; font-size:1.3rem; cursor:pointer;">✕</button>
       </div>
 
-      <!-- Step 1: 6-Digit Owner Code Lock (742138) -->
       <div id="owner-lock-box" style="text-align:center; padding:12px 0;">
-        <p style="color:var(--muted); font-size:0.9rem;">Enter 6-Digit Owner Security Code to edit website</p>
+        <p style="color:var(--muted); font-size:0.9rem;">Enter 6-Digit Owner Code (742138)</p>
         <div class="pin-dots" id="owner-pin-dots">
-          <div class="pin-dot"></div>
-          <div class="pin-dot"></div>
-          <div class="pin-dot"></div>
-          <div class="pin-dot"></div>
-          <div class="pin-dot"></div>
-          <div class="pin-dot"></div>
+          <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+          <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
         </div>
         <div id="owner-pin-err" style="color:#f87171; font-size:0.82rem; min-height:20px;"></div>
         <div class="pin-grid">
@@ -439,137 +366,104 @@
         </div>
       </div>
 
-      <!-- Step 2: Unlocked Full Website Editor -->
       <div id="owner-dashboard" style="display:none;">
-        <div class="stats-row">
-          <div class="stat-box">
-            <div class="stat-num" id="busuanzi_value_site_pv">Live</div>
-            <div class="stat-lbl">Total Page Views</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num" id="busuanzi_value_site_uv">Active</div>
-            <div class="stat-lbl">Unique Visitors</div>
-          </div>
+        <div class="admin-section" style="border-color:#4ade80;">
+          <h4 style="color:#4ade80;">🚀 Publish Changes to Everyone</h4>
+          <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+            After uploading new DPs or Wallpapers below, tap this button to download the updated <strong>index.html</strong> and replace it on GitHub so all users see your new photos!
+          </p>
+          <button class="save-mini" style="background:linear-gradient(90deg,#10b981,#059669);" onclick="downloadUpdatedHtml()">⬇ Download Updated index.html</button>
         </div>
 
-        <!-- 1. General & Hero Settings -->
         <div class="admin-section">
-          <h4>1. Hero, APK Link & Main Photos</h4>
-          <label class="admin-label">Release Badge Text</label>
-          <input type="text" id="adm-badge" class="input-field" />
-
-          <label class="admin-label">Download Button Text</label>
-          <input type="text" id="adm-btn-text" class="input-field" />
-
-          <label class="admin-label">APK Download URL</label>
-          <input type="text" id="adm-apk-url" class="input-field" />
-
-          <label class="admin-label">App Icon URL / File</label>
-          <input type="text" id="adm-icon-url" class="input-field" />
-
-          <label class="admin-label">Main Tara DP URL / File</label>
-          <input type="text" id="adm-dp-url" class="input-field" />
-          <label class="admin-label">Or Upload Main Tara DP from Phone:</label>
-          <input type="file" accept="image/*" class="input-field" onchange="uploadImageToField(this, 'adm-dp-url')" />
-
-          <button class="save-mini" onclick="saveGeneralSettings()">Save Hero & Main Photos</button>
-        </div>
-
-        <!-- 2. Manage App Preview Screenshots -->
-        <div class="admin-section">
-          <h4>2. App Preview Screenshots (Add / Remove)</h4>
-          <input type="text" id="new-prev-title" class="input-field" placeholder="Title (e.g. 4-Digit PIN Lock)" />
-          <input type="text" id="new-prev-url" class="input-field" placeholder="Image filename or URL" />
-          <input type="file" accept="image/*" class="input-field" onchange="uploadImageToField(this, 'new-prev-url')" />
-          <button class="save-mini" onclick="addPreviewItem()">+ Add Preview Photo</button>
-          <div id="adm-prev-list" style="margin-top:10px;"></div>
-        </div>
-
-        <!-- 3. Manage Tara Profile DPs -->
-        <div class="admin-section">
-          <h4>3. Tara Profile DPs Gallery (Add / Remove)</h4>
+          <h4>1. Tara Profile DPs (Upload & Manage)</h4>
           <input type="text" id="new-dp-name" class="input-field" placeholder="DP Name (e.g. Cute Butterfly Tara)" />
-          <input type="text" id="new-dp-url" class="input-field" placeholder="Image filename or URL" />
-          <input type="file" accept="image/*" class="input-field" onchange="uploadImageToField(this, 'new-dp-url')" />
+          <input type="file" accept="image/*" class="input-field" onchange="uploadCompressedImage(this, 'new-dp-data')" />
+          <input type="hidden" id="new-dp-data" />
           <button class="save-mini" onclick="addDpItem()">+ Add Tara DP</button>
           <div id="adm-dp-list" style="margin-top:10px;"></div>
         </div>
 
-        <!-- 4. Manage Chat Wallpapers -->
         <div class="admin-section">
-          <h4>4. Chat Wallpapers Gallery (Add / Remove)</h4>
+          <h4>2. Chat Wallpapers (Upload & Manage)</h4>
           <input type="text" id="new-wp-name" class="input-field" placeholder="Wallpaper Name (e.g. Pastel Clouds)" />
-          <input type="text" id="new-wp-url" class="input-field" placeholder="Image filename or URL" />
-          <input type="file" accept="image/*" class="input-field" onchange="uploadImageToField(this, 'new-wp-url')" />
+          <input type="file" accept="image/*" class="input-field" onchange="uploadCompressedImage(this, 'new-wp-data')" />
+          <input type="hidden" id="new-wp-data" />
           <button class="save-mini" onclick="addWallpaperItem()">+ Add Chat Wallpaper</button>
           <div id="adm-wp-list" style="margin-top:10px;"></div>
         </div>
 
-        <!-- 5. Giveaway Text -->
         <div class="admin-section">
-          <h4>5. Giveaway Section</h4>
-          <input type="text" id="adm-give-title" class="input-field" />
+          <h4>3. App Preview Screenshots</h4>
+          <input type="text" id="new-prev-title" class="input-field" placeholder="Screen Title" />
+          <input type="file" accept="image/*" class="input-field" onchange="uploadCompressedImage(this, 'new-prev-data')" />
+          <input type="hidden" id="new-prev-data" />
+          <button class="save-mini" onclick="addPreviewItem()">+ Add App Screenshot</button>
+          <div id="adm-prev-list" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="admin-section">
+          <h4>4. APK Link & Giveaway</h4>
+          <input type="text" id="adm-apk-url" class="input-field" placeholder="APK Download URL" />
+          <input type="text" id="adm-give-title" class="input-field" placeholder="Giveaway Title" />
           <textarea id="adm-give-desc" rows="2" class="textarea-field"></textarea>
-          <button class="save-mini" onclick="saveGiveaway()">Update Giveaway</button>
+          <button class="save-mini" onclick="saveGeneralSettings()">Save Settings</button>
         </div>
 
-        <!-- 6. Manage User Feedback -->
         <div class="admin-section">
-          <h4>6. Manage Feedback Wall</h4>
+          <h4>5. Manage Feedback</h4>
           <div id="adm-fb-list"></div>
-        </div>
-
-        <!-- 7. Backup & Reset -->
-        <div class="admin-section">
-          <h4>7. Backup / Reset All Changes</h4>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-secondary" style="flex:1;" onclick="exportConfig()">⬇ Export Backup JSON</button>
-            <button class="del-mini" style="flex:1; padding:11px;" onclick="resetAllData()">↺ Reset to Default</button>
-          </div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- EMBEDDED_DATA_START -->
+  <script id="embedded-site-data" type="application/json">
+  {
+    "badge": "Official Release v1.0 • Free for Android",
+    "btnText": "Download Official APK (8 MB)",
+    "apkUrl": "https://github.com/taraappofficial/Tara-app/releases/download/v1.0/app-Tara.apk",
+    "iconUrl": "IMG_20261208_124222%20(1).png",
+    "dpUrl": "file_000000008a08211ac67e8cd78c5e46e.png",
+    "giveawayTitle": "🎁 Tara Community Giveaway",
+    "giveawayDesc": "Follow @taraappofficial on Instagram & join @TaraSupportOfficial on Telegram! Top active supporters win custom Tara themes & early beta access.",
+    "previews": [
+      { "title": "4-Digit PIN Lock", "url": "IMG_20261214_153827.jpg" },
+      { "title": "Auto & Custom Moods", "url": "IMG_20261214_153838.jpg" },
+      { "title": "Bengali Voice & Backup", "url": "IMG_20261214_153855.jpg" },
+      { "title": "Cozy Chat Space", "url": "IMG_20261214_153911.jpg" },
+      { "title": "Voice & Video Call", "url": "IMG_20261214_153924.jpg" }
+    ],
+    "dps": [
+      { "name": "Tara Official Butterfly DP", "url": "file_000000008a08211ac67e8cd78c5e46e.png" },
+      { "name": "Cozy Evening Aesthetic", "url": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&q=80" },
+      { "name": "Soft Lavender Vibe", "url": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&q=80" }
+    ],
+    "wallpapers": [
+      { "name": "Pastel Cloud & Bunny", "url": "IMG_20261214_153911.jpg" },
+      { "name": "Midnight Purple Stars", "url": "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=500&q=80" },
+      { "name": "Soft Pink Sunset", "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80" }
+    ],
+    "votes": [
+      { "id": "voice", "label": "🎙️ Live Voice Call Conversations", "count": 48 },
+      { "id": "friend", "label": "🔗 Temporary Friend Code Chat", "count": 36 },
+      { "id": "themes", "label": "🎨 Custom Chat Bubble Themes", "count": 29 }
+    ],
+    "feedbacks": [
+      { "name": "Ayan", "tag": "💜 Love Tara", "msg": "Banglish chat-ta ekdom real bondhur moto lage!" },
+      { "name": "Riya", "tag": "💡 Feature Idea", "msg": "Notun pastel chat wallpaper add korle darun hobe." }
+    ]
+  }
+  </script>
+  <!-- EMBEDDED_DATA_END -->
+
   <script>
     const OWNER_CODE = "742138";
-    const STORAGE_KEY = "tara_site_data_v3";
-
-    const defaultData = {
-      badge: "Official Release v1.0 • Free for Android",
-      btnText: "Download Official APK (8 MB)",
-      apkUrl: "https://github.com/taraappofficial/Tara-app/releases/download/v1.0/app-Tara.apk",
-      iconUrl: "IMG_20261208_124222%20(1).png",
-      dpUrl: "file_000000008a08211ac67e8cd78c5e46e.png",
-      giveawayTitle: "🎁 Tara Community Giveaway",
-      giveawayDesc: "Follow @taraappofficial on Instagram & join @TaraSupportOfficial on Telegram! Top active supporters win custom Tara themes & early beta access.",
-      previews: [
-        { title: "4-Digit PIN Lock", url: "IMG_20261214_153827.jpg" },
-        { title: "Auto & Custom Moods", url: "IMG_20261214_153838.jpg" },
-        { title: "Bengali Voice & Backup", url: "IMG_20261214_153855.jpg" },
-        { title: "Cozy Chat Space", url: "IMG_20261214_153911.jpg" },
-        { title: "Voice & Video Call", url: "IMG_20261214_153924.jpg" }
-      ],
-      dps: [
-        { name: "Tara Official Butterfly DP", url: "file_000000008a08211ac67e8cd78c5e46e.png" },
-        { name: "Cozy Evening Aesthetic", url: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&q=80" },
-        { name: "Soft Lavender Vibe", url: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&q=80" }
-      ],
-      wallpapers: [
-        { name: "Pastel Cloud & Bunny", url: "IMG_20261214_153911.jpg" },
-        { name: "Midnight Purple Stars", url: "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=500&q=80" },
-        { name: "Soft Pink Sunset", url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80" }
-      ],
-      votes: [
-        { id: "voice", label: "🎙️ Live Voice Call Conversations", count: 48 },
-        { id: "friend", label: "🔗 Temporary Friend Code Chat", count: 36 },
-        { id: "themes", label: "🎨 Custom Chat Bubble Themes", count: 29 }
-      ],
-      feedbacks: [
-        { name: "Ayan", tag: "💜 Love Tara", msg: "Banglish chat-ta ekdom real bondhur moto lage!" },
-        { name: "Riya", tag: "💡 Feature Idea", msg: "Notun pastel chat wallpaper add korle darun hobe." }
-      ]
-    };
+    const STORAGE_KEY = "tara_site_live_v4";
+    const embeddedData = JSON.parse(document.getElementById("embedded-site-data").textContent);
+    let siteData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || embeddedData;
+    let ownerPinInput = "";
 
     const moodsData = [
       { name: "😜 Playful", user: "Ki korcho Tara? Ajke bore lagche!", tara: "Aree ami to tomar message-er jonnoi wait korchilam! Bolo ki game khelbe naki gossip korbo? 😜💜" },
@@ -579,40 +473,10 @@
     ];
 
     const brainsData = [
-      {
-        name: "1. Classic Sweet Tara",
-        persona: "You are Tara, 16, warm, playful, and caring. Reply naturally in Banglish/Hinglish like a close friend.",
-        life: "You love music, late-evening tea, pastel aesthetic, and cheering up your best friend after school.",
-        notes: "Keep replies short (1-3 lines), expressive, never robotic, and always remember small details."
-      },
-      {
-        name: "2. Study Buddy Tara",
-        persona: "You are Tara in focused Study Mode — encouraging, patient, and organized.",
-        life: "You help break tough topics into tiny 10-minute goals and celebrate small wins.",
-        notes: "Use simple bullet points, ask quick check-in questions, and keep distractions away."
-      },
-      {
-        name: "3. Pouty & Sassy Tara",
-        persona: "You are Tara in playful Sassy Mode — dramatic, witty, and teasing in a cute way.",
-        life: "You pretend to be annoyed when replies come late, then instantly smile when complimented.",
-        notes: "Use fun teasing lines in Banglish without being rude."
-      },
-      {
-        name: "4. Late-Night Calm Tara",
-        persona: "You are Tara in soft, peaceful late-night mode — gentle, comforting, and thoughtful.",
-        life: "You enjoy quiet stargazing, soft lo-fi tracks, and deep stress-free talks.",
-        notes: "Keep tone calm, reassuring, and soothing."
-      },
-      {
-        name: "5. Hype Bestie Tara",
-        persona: "You are Tara in high-energy Bestie Mode — super supportive and hyping every achievement.",
-        life: "You celebrate every win like a festival and boost confidence before exams or matches.",
-        notes: "Energetic, positive, short punchy messages."
-      }
+      { name: "1. Classic Sweet Tara", persona: "You are Tara, 16, warm, playful, and caring. Reply naturally in Banglish/Hinglish.", life: "You love music, pastel aesthetic, and cheering up your best friend.", notes: "Keep replies short (1-3 lines) and expressive." },
+      { name: "2. Study Buddy Tara", persona: "You are Tara in focused Study Mode — encouraging, patient, and organized.", life: "You break tough topics into tiny 10-minute goals.", notes: "Use simple bullet points and quick check-ins." },
+      { name: "3. Pouty & Sassy Tara", persona: "You are Tara in playful Sassy Mode — dramatic, witty, and teasing.", life: "You pretend to be annoyed when replies come late.", notes: "Use fun teasing lines in Banglish." }
     ];
-
-    let siteData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(defaultData));
-    let ownerPinInput = "";
 
     function saveData() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
@@ -630,63 +494,35 @@
       document.getElementById("ui-giveaway-title").textContent = siteData.giveawayTitle;
       document.getElementById("ui-giveaway-desc").textContent = siteData.giveawayDesc;
 
-      const prevEl = document.getElementById("preview-gallery");
-      prevEl.innerHTML = siteData.previews.map(item => `
-        <div class="preview-card">
-          <img class="preview-img" src="${item.url}" alt="${item.title}" />
-          <div class="preview-label">${item.title}</div>
+      document.getElementById("preview-gallery").innerHTML = siteData.previews.map(p => `
+        <div class="preview-card"><img class="preview-img" src="${p.url}" alt="${p.title}" /><div class="preview-label">${p.title}</div></div>
+      `).join("");
+
+      document.getElementById("dp-gallery").innerHTML = siteData.dps.map(d => `
+        <div class="media-card">
+          <img class="media-img dp-shape" src="${d.url}" alt="${d.name}" />
+          <div class="media-body"><div class="media-name">${d.name}</div><a class="dl-btn" href="${d.url}" download="${d.name.replace(/\s+/g,'_')}.jpg" target="_blank">⬇ Download DP</a></div>
         </div>
       `).join("");
 
-      const dpEl = document.getElementById("dp-gallery");
-      dpEl.innerHTML = siteData.dps.map(item => `
+      document.getElementById("wallpaper-gallery").innerHTML = siteData.wallpapers.map(w => `
         <div class="media-card">
-          <img class="media-img dp-shape" src="${item.url}" alt="${item.name}" />
-          <div class="media-body">
-            <div class="media-name">${item.name}</div>
-            <a class="dl-btn" href="${item.url}" download="${item.name.replace(/\s+/g, '_')}.png" target="_blank">⬇ Download DP</a>
-          </div>
-        </div>
-      `).join("");
-
-      const wpEl = document.getElementById("wallpaper-gallery");
-      wpEl.innerHTML = siteData.wallpapers.map(item => `
-        <div class="media-card">
-          <img class="media-img" src="${item.url}" alt="${item.name}" />
-          <div class="media-body">
-            <div class="media-name">${item.name}</div>
-            <a class="dl-btn" href="${item.url}" download="${item.name.replace(/\s+/g, '_')}.jpg" target="_blank">⬇ Download</a>
-          </div>
+          <img class="media-img" src="${w.url}" alt="${w.name}" />
+          <div class="media-body"><div class="media-name">${w.name}</div><a class="dl-btn" href="${w.url}" download="${w.name.replace(/\s+/g,'_')}.jpg" target="_blank">⬇ Download</a></div>
         </div>
       `).join("");
 
       const votedIds = JSON.parse(localStorage.getItem("tara_voted_ids") || "[]");
       document.getElementById("vote-list").innerHTML = siteData.votes.map((v, i) => `
         <div class="vote-item">
-          <div>
-            <strong>${v.label}</strong>
-            <div style="font-size:0.78rem; color:var(--muted);">${v.count} votes</div>
-          </div>
-          <button class="vote-btn ${votedIds.includes(v.id) ? 'voted' : ''}" onclick="castVote(${i})">
-            ${votedIds.includes(v.id) ? '✓ Voted' : '▲ Vote'}
-          </button>
+          <div><strong>${v.label}</strong><div style="font-size:0.78rem; color:var(--muted);">${v.count} votes</div></div>
+          <button class="vote-btn ${votedIds.includes(v.id) ? 'voted' : ''}" onclick="castVote(${i})">${votedIds.includes(v.id) ? '✓ Voted' : '▲ Vote'}</button>
         </div>
       `).join("");
 
       document.getElementById("feedback-wall").innerHTML = siteData.feedbacks.map(f => `
-        <div class="wall-item">
-          <div class="wall-meta">${f.name} • ${f.tag}</div>
-          <div>${f.msg}</div>
-        </div>
+        <div class="wall-item"><div class="wall-meta">${f.name} • ${f.tag}</div><div>${f.msg}</div></div>
       `).join("");
-    }
-
-    function initMoods() {
-      const tabs = document.getElementById("mood-tabs");
-      tabs.innerHTML = moodsData.map((m, idx) => `
-        <button class="mood-btn ${idx === 0 ? 'active' : ''}" onclick="selectMood(${idx}, this)">${m.name}</button>
-      `).join("");
-      selectMood(0);
     }
 
     function selectMood(idx, btn) {
@@ -696,18 +532,7 @@
       }
       const m = moodsData[idx];
       document.getElementById("phone-status").textContent = "● Online • " + m.name;
-      document.getElementById("chat-screen").innerHTML = `
-        <div class="msg user">${m.user}</div>
-        <div class="msg tara">${m.tara}</div>
-      `;
-    }
-
-    function initBrains() {
-      const sel = document.getElementById("brain-selector");
-      sel.innerHTML = brainsData.map((b, idx) => `
-        <button class="brain-chip ${idx === 0 ? 'active' : ''}" onclick="selectBrain(${idx}, this)">${b.name}</button>
-      `).join("");
-      selectBrain(0);
+      document.getElementById("chat-screen").innerHTML = `<div class="msg user">${m.user}</div><div class="msg tara">${m.tara}</div>`;
     }
 
     function selectBrain(idx, btn) {
@@ -717,33 +542,17 @@
       }
       const b = brainsData[idx];
       document.getElementById("brain-boxes").innerHTML = `
-        <div class="prompt-card">
-          <div class="prompt-head"><span class="prompt-title">1. Persona Prompt</span><button class="copy-btn" onclick="copyText(this, \`${b.persona}\`)">Copy</button></div>
-          <div class="prompt-text">${b.persona}</div>
-        </div>
-        <div class="prompt-card">
-          <div class="prompt-head"><span class="prompt-title">2. Life Background</span><button class="copy-btn" onclick="copyText(this, \`${b.life}\`)">Copy</button></div>
-          <div class="prompt-text">${b.life}</div>
-        </div>
-        <div class="prompt-card">
-          <div class="prompt-head"><span class="prompt-title">3. Personality Notes</span><button class="copy-btn" onclick="copyText(this, \`${b.notes}\`)">Copy</button></div>
-          <div class="prompt-text">${b.notes}</div>
-        </div>
+        <div class="prompt-card"><div class="prompt-head"><span class="prompt-title">1. Persona</span><button class="copy-btn" onclick="navigator.clipboard.writeText(\`${b.persona}\`);this.textContent='Copied ✓'">Copy</button></div><div class="prompt-text">${b.persona}</div></div>
+        <div class="prompt-card"><div class="prompt-head"><span class="prompt-title">2. Life Background</span><button class="copy-btn" onclick="navigator.clipboard.writeText(\`${b.life}\`);this.textContent='Copied ✓'">Copy</button></div><div class="prompt-text">${b.life}</div></div>
+        <div class="prompt-card"><div class="prompt-head"><span class="prompt-title">3. Notes</span><button class="copy-btn" onclick="navigator.clipboard.writeText(\`${b.notes}\`);this.textContent='Copied ✓'">Copy</button></div><div class="prompt-text">${b.notes}</div></div>
       `;
     }
 
-    function copyText(btn, text) {
-      navigator.clipboard.writeText(text);
-      btn.textContent = "Copied ✓";
-      setTimeout(() => btn.textContent = "Copy", 1400);
-    }
-
-    function castVote(idx) {
+    function castVote(i) {
       const votedIds = JSON.parse(localStorage.getItem("tara_voted_ids") || "[]");
-      const item = siteData.votes[idx];
-      if (votedIds.includes(item.id)) return;
-      item.count += 1;
-      votedIds.push(item.id);
+      if (votedIds.includes(siteData.votes[i].id)) return;
+      siteData.votes[i].count++;
+      votedIds.push(siteData.votes[i].id);
       localStorage.setItem("tara_voted_ids", JSON.stringify(votedIds));
       saveData();
     }
@@ -755,201 +564,121 @@
       if (!msg) return;
       siteData.feedbacks.unshift({ name, tag, msg });
       document.getElementById("fb-msg").value = "";
-      const ok = document.getElementById("fb-success");
-      ok.style.display = "block";
-      setTimeout(() => ok.style.display = "none", 3000);
+      document.getElementById("fb-success").style.display = "block";
+      setTimeout(() => document.getElementById("fb-success").style.display = "none", 2500);
       saveData();
     }
 
-    /* OWNER PANEL & 6-DIGIT PIN (742138) */
     function openOwnerModal() {
       ownerPinInput = "";
       updateOwnerDots();
-      document.getElementById("owner-pin-err").textContent = "";
       document.getElementById("owner-lock-box").style.display = "block";
       document.getElementById("owner-dashboard").style.display = "none";
       document.getElementById("owner-modal").style.display = "flex";
     }
-
-    function closeOwnerModal() {
-      document.getElementById("owner-modal").style.display = "none";
-    }
-
+    function closeOwnerModal() { document.getElementById("owner-modal").style.display = "none"; }
     function updateOwnerDots() {
-      document.querySelectorAll("#owner-pin-dots .pin-dot").forEach((d, i) => {
-        d.classList.toggle("filled", i < ownerPinInput.length);
-      });
+      document.querySelectorAll("#owner-pin-dots .pin-dot").forEach((d, i) => d.classList.toggle("filled", i < ownerPinInput.length));
     }
-
     function ownerDigit(d) {
       if (ownerPinInput.length >= 6) return;
-      ownerPinInput += d;
-      updateOwnerDots();
+      ownerPinInput += d; updateOwnerDots();
       if (ownerPinInput.length === 6) {
         setTimeout(() => {
           if (ownerPinInput === OWNER_CODE) {
             document.getElementById("owner-lock-box").style.display = "none";
             document.getElementById("owner-dashboard").style.display = "block";
-            populateAdminPanel();
+            populateAdmin();
           } else {
             document.getElementById("owner-pin-err").textContent = "Wrong Owner Code!";
-            ownerPinInput = "";
-            updateOwnerDots();
+            ownerPinInput = ""; updateOwnerDots();
           }
         }, 120);
       }
     }
+    function ownerBack() { ownerPinInput = ownerPinInput.slice(0, -1); updateOwnerDots(); }
+    function ownerClear() { ownerPinInput = ""; updateOwnerDots(); }
 
-    function ownerBack() {
-      ownerPinInput = ownerPinInput.slice(0, -1);
-      updateOwnerDots();
-    }
-
-    function ownerClear() {
-      ownerPinInput = "";
-      updateOwnerDots();
-    }
-
-    function uploadImageToField(fileInput, targetInputId) {
-      const file = fileInput.files[0];
+    function uploadCompressedImage(input, hiddenId) {
+      const file = input.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(e) {
-        document.getElementById(targetInputId).value = e.target.result;
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxW = 720;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          document.getElementById(hiddenId).value = canvas.toDataURL("image/jpeg", 0.8);
+        };
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    function populateAdminPanel() {
-      document.getElementById("adm-badge").value = siteData.badge;
-      document.getElementById("adm-btn-text").value = siteData.btnText;
+    function populateAdmin() {
       document.getElementById("adm-apk-url").value = siteData.apkUrl;
-      document.getElementById("adm-icon-url").value = siteData.iconUrl;
-      document.getElementById("adm-dp-url").value = siteData.dpUrl;
       document.getElementById("adm-give-title").value = siteData.giveawayTitle;
       document.getElementById("adm-give-desc").value = siteData.giveawayDesc;
-
-      document.getElementById("adm-prev-list").innerHTML = siteData.previews.map((p, i) => `
-        <div class="fb-admin-card">
-          <span>📱 ${p.title}</span>
-          <button class="del-mini" onclick="removePreview(${i})">Remove</button>
-        </div>
-      `).join("");
-
-      document.getElementById("adm-dp-list").innerHTML = siteData.dps.map((d, i) => `
-        <div class="fb-admin-card">
-          <span>🖼️ ${d.name}</span>
-          <button class="del-mini" onclick="removeDp(${i})">Remove</button>
-        </div>
-      `).join("");
-
-      document.getElementById("adm-wp-list").innerHTML = siteData.wallpapers.map((w, i) => `
-        <div class="fb-admin-card">
-          <span>🎨 ${w.name}</span>
-          <button class="del-mini" onclick="removeWallpaper(${i})">Remove</button>
-        </div>
-      `).join("");
-
-      document.getElementById("adm-fb-list").innerHTML = siteData.feedbacks.map((f, i) => `
-        <div class="fb-admin-card">
-          <span><strong>${f.name}:</strong> ${f.msg}</span>
-          <button class="del-mini" onclick="removeFeedback(${i})">Delete</button>
-        </div>
-      `).join("");
-    }
-
-    function saveGeneralSettings() {
-      siteData.badge = document.getElementById("adm-badge").value;
-      siteData.btnText = document.getElementById("adm-btn-text").value;
-      siteData.apkUrl = document.getElementById("adm-apk-url").value;
-      siteData.iconUrl = document.getElementById("adm-icon-url").value;
-      siteData.dpUrl = document.getElementById("adm-dp-url").value;
-      saveData();
-      alert("Hero & Main Photos Updated!");
-    }
-
-    function addPreviewItem() {
-      const title = document.getElementById("new-prev-title").value.trim();
-      const url = document.getElementById("new-prev-url").value.trim();
-      if (!title || !url) return alert("Enter both title and image!");
-      siteData.previews.push({ title, url });
-      document.getElementById("new-prev-title").value = "";
-      document.getElementById("new-prev-url").value = "";
-      saveData();
-      populateAdminPanel();
-    }
-
-    function removePreview(i) {
-      siteData.previews.splice(i, 1);
-      saveData();
-      populateAdminPanel();
+      document.getElementById("adm-dp-list").innerHTML = siteData.dps.map((d, i) => `<div class="fb-admin-card"><span>${d.name}</span><button class="del-mini" onclick="siteData.dps.splice(${i},1);saveData();populateAdmin()">Remove</button></div>`).join("");
+      document.getElementById("adm-wp-list").innerHTML = siteData.wallpapers.map((w, i) => `<div class="fb-admin-card"><span>${w.name}</span><button class="del-mini" onclick="siteData.wallpapers.splice(${i},1);saveData();populateAdmin()">Remove</button></div>`).join("");
+      document.getElementById("adm-prev-list").innerHTML = siteData.previews.map((p, i) => `<div class="fb-admin-card"><span>${p.title}</span><button class="del-mini" onclick="siteData.previews.splice(${i},1);saveData();populateAdmin()">Remove</button></div>`).join("");
+      document.getElementById("adm-fb-list").innerHTML = siteData.feedbacks.map((f, i) => `<div class="fb-admin-card"><span>${f.name}: ${f.msg}</span><button class="del-mini" onclick="siteData.feedbacks.splice(${i},1);saveData();populateAdmin()">Delete</button></div>`).join("");
     }
 
     function addDpItem() {
       const name = document.getElementById("new-dp-name").value.trim();
-      const url = document.getElementById("new-dp-url").value.trim();
-      if (!name || !url) return alert("Enter both DP name and image!");
-      siteData.dps.push({ name, url });
+      const url = document.getElementById("new-dp-data").value;
+      if (!name || !url) return alert("Select photo and enter name!");
+      siteData.dps.unshift({ name, url });
       document.getElementById("new-dp-name").value = "";
-      document.getElementById("new-dp-url").value = "";
-      saveData();
-      populateAdminPanel();
-    }
-
-    function removeDp(i) {
-      siteData.dps.splice(i, 1);
-      saveData();
-      populateAdminPanel();
+      document.getElementById("new-dp-data").value = "";
+      saveData(); populateAdmin();
     }
 
     function addWallpaperItem() {
       const name = document.getElementById("new-wp-name").value.trim();
-      const url = document.getElementById("new-wp-url").value.trim();
-      if (!name || !url) return alert("Enter both wallpaper name and image!");
-      siteData.wallpapers.push({ name, url });
+      const url = document.getElementById("new-wp-data").value;
+      if (!name || !url) return alert("Select wallpaper and enter name!");
+      siteData.wallpapers.unshift({ name, url });
       document.getElementById("new-wp-name").value = "";
-      document.getElementById("new-wp-url").value = "";
-      saveData();
-      populateAdminPanel();
+      document.getElementById("new-wp-data").value = "";
+      saveData(); populateAdmin();
     }
 
-    function removeWallpaper(i) {
-      siteData.wallpapers.splice(i, 1);
-      saveData();
-      populateAdminPanel();
+    function addPreviewItem() {
+      const title = document.getElementById("new-prev-title").value.trim();
+      const url = document.getElementById("new-prev-data").value;
+      if (!title || !url) return alert("Select screenshot and enter title!");
+      siteData.previews.push({ title, url });
+      document.getElementById("new-prev-title").value = "";
+      document.getElementById("new-prev-data").value = "";
+      saveData(); populateAdmin();
     }
 
-    function saveGiveaway() {
+    function saveGeneralSettings() {
+      siteData.apkUrl = document.getElementById("adm-apk-url").value;
       siteData.giveawayTitle = document.getElementById("adm-give-title").value;
       siteData.giveawayDesc = document.getElementById("adm-give-desc").value;
-      saveData();
-      alert("Giveaway Updated!");
+      saveData(); alert("Saved!");
     }
 
-    function removeFeedback(i) {
-      siteData.feedbacks.splice(i, 1);
-      saveData();
-      populateAdminPanel();
-    }
-
-    function exportConfig() {
-      const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: "application/json" });
+    function downloadUpdatedHtml() {
+      document.getElementById("embedded-site-data").textContent = JSON.stringify(siteData, null, 2);
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "tara-website-backup.json";
+      a.download = "index.html";
       a.click();
     }
 
-    function resetAllData() {
-      if (!confirm("Reset all changes back to default?")) return;
-      siteData = JSON.parse(JSON.stringify(defaultData));
-      saveData();
-      populateAdminPanel();
-    }
-
-    renderAll();
-    initMoods();
-    initBrains();
+    document.getElementById("mood-tabs").innerHTML = moodsData.map((m, i) => `<button class="mood-btn ${i===0?'active':''}" onclick="selectMood(${i},this)">${m.name}</button>`).join("");
+    document.getElementById("brain-selector").innerHTML = brainsData.map((b, i) => `<button class="brain-chip ${i===0?'active':''}" onclick="selectBrain(${i},this)">${b.name}</button>`).join("");
+    renderAll(); selectMood(0); selectBrain(0);
   </script>
 </body>
 </html>
