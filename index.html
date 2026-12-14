@@ -65,7 +65,6 @@
     .sec-title { font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; text-align: center; }
     .sec-sub { color: var(--muted); font-size: 0.9rem; text-align: center; margin-bottom: 22px; }
 
-    /* API Helper Card */
     .api-banner {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(168, 85, 247, 0.14));
       border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 20px;
@@ -235,7 +234,6 @@
     <div class="meta-note">Free forever • Get your own free Gemini API key in 30 seconds • PIN-protected privacy</div>
   </div>
 
-  <!-- Easy API Key Setup Card -->
   <section id="api-setup" style="padding-top:10px; padding-bottom:10px;">
     <div class="api-banner">
       <h3>🔑 How to Get Your Free API Key for Tara</h3>
@@ -379,12 +377,18 @@
       </div>
 
       <div id="owner-dashboard" style="display:none;">
+        <!-- 1-CLICK DIRECT GITHUB PUBLISH -->
         <div class="admin-section" style="border-color:#4ade80;">
-          <h4 style="color:#4ade80;">🚀 Publish Changes to Everyone</h4>
-          <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
-            After adding DPs & Wallpapers below, tap this button to download the updated <strong>index.html</strong> and replace it on GitHub so all users see your new photos!
+          <h4 style="color:#4ade80;">🚀 1-Click Direct Live Publish (No File Download Needed!)</h4>
+          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
+            Paste your GitHub Token (<code>ghp_...</code>) once below. After adding DPs or Wallpapers, tap <strong>Publish Live to GitHub</strong> to update everyone's phone directly!
           </p>
-          <button class="save-mini" style="background:linear-gradient(90deg,#10b981,#059669);" onclick="downloadUpdatedHtml()">⬇ Download Updated index.html</button>
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <input type="password" id="gh-token-input" class="input-field" style="margin-bottom:0;" placeholder="Paste ghp_... token here" />
+            <button class="save-mini" style="width:auto; white-space:nowrap;" onclick="saveGhToken()">Save Token</button>
+          </div>
+          <button class="save-mini" style="background:linear-gradient(90deg,#10b981,#059669); font-size:0.92rem;" onclick="publishDirectToGitHub()">🚀 Publish Live to GitHub Now</button>
+          <div class="status-note" id="gh-publish-status" style="margin-top:6px;"></div>
         </div>
 
         <div class="admin-section">
@@ -474,7 +478,13 @@
 
   <script>
     const OWNER_CODE = "742138";
-    const STORAGE_KEY = "tara_site_live_v6";
+    const STORAGE_KEY = "tara_site_live_v8_direct";
+    const GH_OWNER = "taraappofficial";
+    const GH_REPO = "Tara-app";
+    const GH_PATH = "index.html";
+
+    ["tara_site_live_v4", "tara_site_live_v5", "tara_site_live_v6", "tara_site_live_v7_clean"].forEach(k => localStorage.removeItem(k));
+
     const embeddedData = JSON.parse(document.getElementById("embedded-site-data").textContent);
     let siteData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || embeddedData;
     let ownerPinInput = "";
@@ -497,9 +507,30 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
       } catch (err) {
-        console.warn("Cache full, kept in active memory for HTML export.");
+        console.warn("Local storage full; active memory ready for GitHub publish.");
       }
       renderAll();
+    }
+
+    async function downloadImageFile(url, filename) {
+      try {
+        const res = await fetch(url);
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+      } catch (e) {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        a.target = "_blank";
+        a.click();
+      }
     }
 
     function renderAll() {
@@ -519,17 +550,23 @@
         <div class="preview-card"><img class="preview-img" src="${p.url}" alt="${p.title}" /><div class="preview-label">${p.title}</div></div>
       `).join("");
 
-      document.getElementById("dp-gallery").innerHTML = siteData.dps.map(d => `
+      document.getElementById("dp-gallery").innerHTML = siteData.dps.map((d, idx) => `
         <div class="media-card">
           <img class="media-img dp-shape" src="${d.url}" alt="${d.name}" />
-          <div class="media-body"><div class="media-name">${d.name}</div><a class="dl-btn" href="${d.url}" download="${d.name.replace(/\s+/g,'_')}.jpg" target="_blank">⬇ Download DP</a></div>
+          <div class="media-body">
+            <div class="media-name">${d.name}</div>
+            <button class="dl-btn" onclick="downloadImageFile(siteData.dps[${idx}].url, '${d.name.replace(/[^a-z0-9]/gi,'_')}.jpg')">⬇ Download DP</button>
+          </div>
         </div>
       `).join("");
 
-      document.getElementById("wallpaper-gallery").innerHTML = siteData.wallpapers.map(w => `
+      document.getElementById("wallpaper-gallery").innerHTML = siteData.wallpapers.map((w, idx) => `
         <div class="media-card">
           <img class="media-img" src="${w.url}" alt="${w.name}" />
-          <div class="media-body"><div class="media-name">${w.name}</div><a class="dl-btn" href="${w.url}" download="${w.name.replace(/\s+/g,'_')}.jpg" target="_blank">⬇ Download</a></div>
+          <div class="media-body">
+            <div class="media-name">${w.name}</div>
+            <button class="dl-btn" onclick="downloadImageFile(siteData.wallpapers[${idx}].url, '${w.name.replace(/[^a-z0-9]/gi,'_')}.jpg')">⬇ Download</button>
+          </div>
         </div>
       `).join("");
 
@@ -631,7 +668,7 @@
             canvas.width = img.width * scale;
             canvas.height = img.height * scale;
             canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", 0.68));
+            resolve(canvas.toDataURL("image/jpeg", 0.65));
           };
           img.src = e.target.result;
         };
@@ -644,7 +681,7 @@
       if (!files.length) return;
       const statusEl = document.getElementById(type + "-upload-status");
       statusEl.textContent = "Processing " + files.length + " photo(s)...";
-      const maxW = type === "dp" ? 450 : 600;
+      const maxW = type === "dp" ? 420 : 560;
       const results = [];
       for (const f of files) {
         const dataUrl = await compressSingleFile(f, maxW);
@@ -655,6 +692,7 @@
     }
 
     function populateAdmin() {
+      document.getElementById("gh-token-input").value = localStorage.getItem("tara_gh_pat") || "";
       document.getElementById("adm-apk-url").value = siteData.apkUrl;
       document.getElementById("adm-api-url").value = siteData.apiUrl || "https://aistudio.google.com/app/apikey";
       document.getElementById("adm-give-title").value = siteData.giveawayTitle;
@@ -663,6 +701,64 @@
       document.getElementById("adm-wp-list").innerHTML = siteData.wallpapers.map((w, i) => `<div class="fb-admin-card"><span>${w.name}</span><button class="del-mini" onclick="siteData.wallpapers.splice(${i},1);saveData();populateAdmin()">Remove</button></div>`).join("");
       document.getElementById("adm-prev-list").innerHTML = siteData.previews.map((p, i) => `<div class="fb-admin-card"><span>${p.title}</span><button class="del-mini" onclick="siteData.previews.splice(${i},1);saveData();populateAdmin()">Remove</button></div>`).join("");
       document.getElementById("adm-fb-list").innerHTML = siteData.feedbacks.map((f, i) => `<div class="fb-admin-card"><span>${f.name}: ${f.msg}</span><button class="del-mini" onclick="siteData.feedbacks.splice(${i},1);saveData();populateAdmin()">Delete</button></div>`).join("");
+    }
+
+    function saveGhToken() {
+      const tok = document.getElementById("gh-token-input").value.trim();
+      if (!tok) return alert("Paste your GitHub token first!");
+      localStorage.setItem("tara_gh_pat", tok);
+      document.getElementById("gh-publish-status").textContent = "Token saved on this device!";
+    }
+
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    async function publishDirectToGitHub() {
+      const token = (document.getElementById("gh-token-input").value.trim() || localStorage.getItem("tara_gh_pat") || "").trim();
+      const statusEl = document.getElementById("gh-publish-status");
+      if (!token) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "Please paste your GitHub Token (ghp_...) above first!";
+        return;
+      }
+      localStorage.setItem("tara_gh_pat", token);
+      statusEl.style.color = "#38bdf8";
+      statusEl.textContent = "Connecting to GitHub...";
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}`;
+        const getRes = await fetch(apiUrl, {
+          headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
+        });
+        if (!getRes.ok) throw new Error("Token invalid or repo not found (" + getRes.status + ")");
+        const fileInfo = await getRes.json();
+
+        document.getElementById("embedded-site-data").textContent = JSON.stringify(siteData, null, 2);
+        const updatedHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+        statusEl.textContent = "Publishing live changes...";
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: "Live update via Tara Owner Panel",
+            content: utf8ToBase64(updatedHtml),
+            sha: fileInfo.sha
+          })
+        });
+        if (!putRes.ok) throw new Error("Publish failed (" + putRes.status + ")");
+
+        statusEl.style.color = "#4ade80";
+        statusEl.textContent = "Published! Live for all users in ~1 minute.";
+      } catch (err) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "Error: " + err.message;
+      }
     }
 
     function addBatchDps() {
@@ -676,7 +772,7 @@
       pendingBatches.dp = [];
       document.getElementById("new-dp-name").value = "";
       document.getElementById("dp-file-input").value = "";
-      document.getElementById("dp-upload-status").textContent = "Added " + list.length + " DP(s)!";
+      document.getElementById("dp-upload-status").textContent = "Added " + list.length + " DP(s)! Now tap Publish Live above.";
       saveData(); populateAdmin();
     }
 
@@ -691,7 +787,7 @@
       pendingBatches.wp = [];
       document.getElementById("new-wp-name").value = "";
       document.getElementById("wp-file-input").value = "";
-      document.getElementById("wp-upload-status").textContent = "Added " + list.length + " Wallpaper(s)!";
+      document.getElementById("wp-upload-status").textContent = "Added " + list.length + " Wallpaper(s)! Now tap Publish Live above.";
       saveData(); populateAdmin();
     }
 
@@ -706,7 +802,7 @@
       pendingBatches.prev = [];
       document.getElementById("new-prev-title").value = "";
       document.getElementById("prev-file-input").value = "";
-      document.getElementById("prev-upload-status").textContent = "Added!";
+      document.getElementById("prev-upload-status").textContent = "Added! Now tap Publish Live above.";
       saveData(); populateAdmin();
     }
 
@@ -715,17 +811,7 @@
       siteData.apiUrl = document.getElementById("adm-api-url").value;
       siteData.giveawayTitle = document.getElementById("adm-give-title").value;
       siteData.giveawayDesc = document.getElementById("adm-give-desc").value;
-      saveData(); alert("Saved!");
-    }
-
-    function downloadUpdatedHtml() {
-      document.getElementById("embedded-site-data").textContent = JSON.stringify(siteData, null, 2);
-      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: "text/html" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "index.html";
-      a.click();
+      saveData(); alert("Saved! Now tap Publish Live to GitHub.");
     }
 
     document.getElementById("mood-tabs").innerHTML = moodsData.map((m, i) => `<button class="mood-btn ${i===0?'active':''}" onclick="selectMood(${i},this)">${m.name}</button>`).join("");
