@@ -345,7 +345,7 @@
     <p>© 2026 Tara Official • Made with 💜</p>
   </footer>
 
-  <!-- OWNER PANEL (PIN: 742138) -->
+  <!-- OWNER PANEL -->
   <div class="modal-overlay" id="owner-modal">
     <div class="modal-card">
       <div class="modal-header">
@@ -354,7 +354,7 @@
       </div>
 
       <div id="owner-lock-box" style="text-align:center; padding:12px 0;">
-        <p style="color:var(--muted); font-size:0.9rem;">Enter 6-Digit Owner Code (742138)</p>
+        <p style="color:var(--muted); font-size:0.9rem;">Enter 6-Digit Owner Code</p>
         <div class="pin-dots" id="owner-pin-dots">
           <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
           <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
@@ -377,11 +377,10 @@
       </div>
 
       <div id="owner-dashboard" style="display:none;">
-        <!-- 1-CLICK DIRECT GITHUB PUBLISH -->
         <div class="admin-section" style="border-color:#4ade80;">
-          <h4 style="color:#4ade80;">🚀 1-Click Direct Live Publish (No File Download Needed!)</h4>
+          <h4 style="color:#4ade80;">🚀 1-Click Direct Live Publish</h4>
           <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
-            Paste your GitHub Token (<code>ghp_...</code>) once below. After adding DPs or Wallpapers, tap <strong>Publish Live to GitHub</strong> to update everyone's phone directly!
+            Paste your GitHub Token (<code>ghp_...</code>) once below. After adding DPs or Wallpapers, tap <strong>Publish Live to GitHub Now</strong> to update everyone's phone directly!
           </p>
           <div style="display:flex; gap:8px; margin-bottom:8px;">
             <input type="password" id="gh-token-input" class="input-field" style="margin-bottom:0;" placeholder="Paste ghp_... token here" />
@@ -478,12 +477,12 @@
 
   <script>
     const OWNER_CODE = "742138";
-    const STORAGE_KEY = "tara_site_live_v8_direct";
+    const STORAGE_KEY = "tara_site_live_v9_final";
     const GH_OWNER = "taraappofficial";
     const GH_REPO = "Tara-app";
     const GH_PATH = "index.html";
 
-    ["tara_site_live_v4", "tara_site_live_v5", "tara_site_live_v6", "tara_site_live_v7_clean"].forEach(k => localStorage.removeItem(k));
+    ["tara_site_live_v4", "tara_site_live_v5", "tara_site_live_v6", "tara_site_live_v7_clean", "tara_site_live_v8_direct"].forEach(k => localStorage.removeItem(k));
 
     const embeddedData = JSON.parse(document.getElementById("embedded-site-data").textContent);
     let siteData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || embeddedData;
