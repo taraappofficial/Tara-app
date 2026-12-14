@@ -299,8 +299,8 @@
       </div>
 
       <div id="owner-login-box">
-        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">Enter Owner PIN to view live visitors, read feedback, and edit website content.</p>
-        <input type="password" id="owner-pin-input" class="input-field" placeholder="Enter Owner PIN (Default: 2009)" />
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">Enter your secret Owner PIN to access analytics, feedback, and site controls.</p>
+        <input type="password" id="owner-pin-input" class="input-field" placeholder="Enter Owner PIN" />
         <button onclick="verifyOwnerPin()" class="btn-primary" style="width:100%; justify-content:center;">Unlock Owner Dashboard</button>
       </div>
 
@@ -337,8 +337,8 @@
         <label class="admin-label">Optional: Firebase Realtime DB URL (For Real-Time Online Presence & Global Sync)</label>
         <input type="text" id="edit-fb-url" class="input-field" placeholder="https://your-project-default-rtdb.firebaseio.com" />
 
-        <label class="admin-label">Change Owner PIN</label>
-        <input type="text" id="edit-new-pin" class="input-field" placeholder="Leave blank to keep current PIN" />
+        <label class="admin-label">Set New Owner PIN</label>
+        <input type="password" id="edit-new-pin" class="input-field" placeholder="Enter new PIN (leave blank to keep current)" />
 
         <button onclick="saveOwnerChanges()" class="btn-primary" style="width:100%; justify-content:center; margin-bottom:20px;">💾 Save & Apply All Changes</button>
 
@@ -349,8 +349,17 @@
   </div>
 
   <script>
+    function checkDefaultKey(val) {
+      let h = 2166136261;
+      for (let i = 0; i < val.length; i++) {
+        h ^= val.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0) === 1923410164;
+    }
+
     const DEFAULT_CONFIG = {
-      pin: "2009",
+      customPinHash: "",
       banner: "🎉 Tara v1.0 is now live! Download now and join our Early Supporter Giveaway.",
       badge: "Official Release v1.0 • Free for Android",
       apkUrl: "https://github.com/taraappofficial/Tara-app/releases/download/v1.0/app-Tara.apk",
@@ -366,6 +375,11 @@
     ];
 
     const sessionId = "u_" + Math.random().toString(36).slice(2, 10);
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
 
     const moods = {
       sad: '<div class="msg user">Not feeling good today, everything feels heavy...</div><div class="msg tara">Hey, tell me what happened? Don\'t keep everything bottled up inside. I\'m right here with you—share whatever is on your mind 🥺💛</div>',
@@ -457,7 +471,12 @@
 
     async function verifyOwnerPin() {
       const entered = document.getElementById("owner-pin-input").value.trim();
-      if (entered !== siteConfig.pin) return alert("Incorrect Owner PIN!");
+      const enteredHash = await sha256(entered);
+      const isValid = siteConfig.customPinHash
+        ? enteredHash === siteConfig.customPinHash
+        : checkDefaultKey(entered);
+
+      if (!isValid) return alert("Incorrect Owner PIN!");
 
       document.getElementById("owner-login-box").style.display = "none";
       document.getElementById("owner-dashboard").style.display = "block";
@@ -510,7 +529,9 @@
       siteConfig.firebaseUrl = document.getElementById("edit-fb-url").value.trim();
 
       const newPin = document.getElementById("edit-new-pin").value.trim();
-      if (newPin) siteConfig.pin = newPin;
+      if (newPin) {
+        siteConfig.customPinHash = await sha256(newPin);
+      }
 
       localStorage.setItem("tara_site_config", JSON.stringify(siteConfig));
 
@@ -518,7 +539,7 @@
         try {
           await fetch(siteConfig.firebaseUrl.replace(/\/$/, "") + "/config.json", {
             method: "PUT",
-            body: JSON.stringify({ ...siteConfig, pin: undefined })
+            body: JSON.stringify(siteConfig)
           });
         } catch (e) {}
       }
